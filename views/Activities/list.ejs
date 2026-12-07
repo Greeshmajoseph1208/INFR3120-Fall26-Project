@@ -1,5 +1,5 @@
-<%- include ../partials/header.ejs %>
-<%- include ../partials/main_nav.ejs %>
+<%- include('../Partials/header.ejs') %>
+<%- include('../Partials/main_nav.ejs') %>
 
 <!-- Main content -->
 <main class="container">
@@ -16,7 +16,11 @@
                     <th>Due Date</th>
                     <th>Comment</th>
                     <th>Status</th>
-                    <th>Actions</th>
+
+                    <% if(displayName) { %>
+                        <th>Actions</th>
+                    <% } %>
+
                 </tr>
 
                 <!-- Activity Items -->
@@ -27,18 +31,22 @@
                         <td><%= Activitylist[count].dueDate ? Activitylist[count].dueDate.toISOString().split('T')[0] : '' %></td>
                         <td><%= Activitylist[count].comment %></td>
                         <td><%= Activitylist[count].status %></td>
-                        <td>
-                            <a href="/activities/edit/<%= Activitylist[count]._id %>" class="btn btn-sm btn-primary">Edit</a>
 
-                            <form action="/activities/complete/<%= Activitylist[count]._id %>" method="POST" style="display:inline">
-                                <button type="submit" class="btn btn-sm btn-success">Mark Completed</button>
-                            </form>
+                        <% if(displayName) { %>
+                            <td>
+                                <a href="/activities/edit/<%= Activitylist[count]._id %>" class="btn btn-sm btn-primary">Edit</a>
 
-                            <form action="/activities/delete/<%= Activitylist[count]._id %>" method="POST" style="display:inline"
-                                  onsubmit="return confirm('Delete this activity?');">
-                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                            </form>
-                        </td>
+                                <form action="/activities/complete/<%= Activitylist[count]._id %>" method="POST" style="display:inline">
+                                    <button type="submit" class="btn btn-sm btn-success">Mark Completed</button>
+                                </form>
+
+                                <form action="/activities/delete/<%= Activitylist[count]._id %>" method="POST" style="display:inline"
+                                      onsubmit="return confirm('Delete this activity?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        <% } %>
+
                     </tr>
                 <% } %>
             </table>
@@ -46,4 +54,4 @@
     </div>
 </main>
 
-<%- include ../partials/footer.ejs %>
+<%- include('../Partials/footer.ejs') %>

@@ -5,6 +5,15 @@ let mongoose = require('mongoose');
 // connect my router with my model
 let Activity = require('../models/activity');
 
+// Authentication middleware
+function requireAuth(req, res, next) {
+    if (!req.isAuthenticated()) {
+        req.flash('error', 'Please login or register to perform this action.');
+        return res.redirect('/login');
+    }
+    next();
+}
+
 /* Read Operation */
 router.get('/', async(req, res, next) => {
     try {
@@ -27,14 +36,14 @@ router.get('/', async(req, res, next) => {
 /* Create Operation */
 
 /* GET - Display Add Activity Page */
-router.get('/add', function(req, res, next) {
+router.get('/add', requireAuth, function(req, res, next) {
     res.render('Activities/add', {
         title: 'Add Activity'
     });
 });
 
 /* POST - Process Add Activity */
-router.post('/add', async(req, res, next) => {
+router.post('/add', requireAuth, async(req, res, next) => {
     try {
         await Activity.create({
             name: req.body.name,
@@ -52,8 +61,9 @@ router.post('/add', async(req, res, next) => {
 });
 
 /* Update Operation */
+
 /* GET - Display Edit Page */
-router.get('/edit/:id', async(req, res, next) => {
+router.get('/edit/:id', requireAuth, async(req, res, next) => {
     try {
         const activity = await Activity.findById(req.params.id);
         res.render('Activities/edit', {
@@ -68,7 +78,7 @@ router.get('/edit/:id', async(req, res, next) => {
 });
 
 /* POST - Process Edit */
-router.post('/edit/:id', async(req, res, next) => {
+router.post('/edit/:id', requireAuth, async(req, res, next) => {
     try {
         await Activity.findByIdAndUpdate(req.params.id, {
             name: req.body.name,
@@ -85,11 +95,12 @@ router.post('/edit/:id', async(req, res, next) => {
     }
 });
 
-/* Delete Operation */
 /* POST - Mark as Completed */
-router.post('/complete/:id', async(req, res, next) => {
+router.post('/complete/:id', requireAuth, async(req, res, next) => {
     try {
-        await Activity.findByIdAndUpdate(req.params.id, { status: 'Completed' });
+        await Activity.findByIdAndUpdate(req.params.id, {
+            status: 'Completed'
+        });
         res.redirect('/activities');
     }
     catch(err) {
@@ -98,8 +109,10 @@ router.post('/complete/:id', async(req, res, next) => {
     }
 });
 
+/* Delete Operation */
+
 /* POST - Delete Activity */
-router.post('/delete/:id', async(req, res, next) => {
+router.post('/delete/:id', requireAuth, async(req, res, next) => {
     try {
         await Activity.findByIdAndDelete(req.params.id);
         res.redirect('/activities');

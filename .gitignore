@@ -1,3 +1,15 @@
 node_modules/
 .env
 *.log
+
+# old files
+*.zip
+
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+*.docx
+*.doc
+*.txt
