@@ -1,4 +1,4 @@
-// IIFI --> Immediately invoked function expression
+// IIFI --> Immediately invoked function 
 (function()
 {
     function Start(){
