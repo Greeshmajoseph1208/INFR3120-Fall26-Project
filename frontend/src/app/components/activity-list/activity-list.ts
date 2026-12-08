@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Activity } from '../../models/activity';
 import { ActivityService } from '../../services/activity';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-activity-list',
@@ -12,12 +13,15 @@ import { ActivityService } from '../../services/activity';
 export class ActivityList implements OnInit {
 
   private activityService = inject(ActivityService);
+  private authService = inject(AuthService);
 
   activities = signal<Activity[]>([]);
   error = signal('');
 
-  // To be connected to the authentication service
-  isLoggedIn = false;
+  // Check whether the user is authenticated
+  get isLoggedIn(): boolean {
+    return this.authService.hasValidToken();
+  }
 
   ngOnInit(): void {
     this.loadActivities();
