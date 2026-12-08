@@ -1,14 +1,21 @@
-import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute, provideRouter, convertToParamMap } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import {
   provideHttpClientTesting,
   HttpTestingController
 } from '@angular/common/http/testing';
+
+import { ActivatedRoute, provideRouter } from '@angular/router';
 import { EditActivity } from './edit-activity';
+import { API_URL } from '../../api.config';
 
 describe('EditActivity', () => {
+
+  let fixture: ComponentFixture<EditActivity>;
+  let http: HttpTestingController;
+
   beforeEach(async () => {
+
     await TestBed.configureTestingModule({
       imports: [EditActivity],
       providers: [
@@ -19,39 +26,51 @@ describe('EditActivity', () => {
           provide: ActivatedRoute,
           useValue: {
             snapshot: {
-              paramMap: convertToParamMap({ id: '123' })
+              paramMap: {
+                get: () => '123'
+              }
             }
           }
         }
       ]
     }).compileComponents();
+
+    fixture = TestBed.createComponent(EditActivity);
+    http = TestBed.inject(HttpTestingController);
+
+  });
+
+  afterEach(() => {
+    http.verify();
   });
 
   it('should create and retrieve an activity', () => {
-    const fixture = TestBed.createComponent(EditActivity);
+
     fixture.detectChanges();
 
-    const http = TestBed.inject(HttpTestingController);
-
-    const request = http.expectOne(
-      'http://localhost:4000/api/activities/123'
+    const req = http.expectOne(
+      `${API_URL}/activities/123`
     );
 
-    expect(request.request.method).toBe('GET');
+    expect(req.request.method).toBe('GET');
 
-    request.flush({
-      _id: '123',
-      name: 'Assignment',
-      course: 'INFR3120',
-      dueDate: '2026-12-07',
-      comment: '',
-      status: 'Pending'
+    req.flush({
+      success: true,
+      data: {
+        _id: '123',
+        name: 'Assignment',
+        course: 'INFR3120',
+        dueDate: '2026-12-07T00:00:00.000Z',
+        comment: 'Test activity',
+        status: 'Pending'
+      }
     });
 
     expect(fixture.componentInstance).toBeTruthy();
+
     expect(fixture.componentInstance.activity.name)
       .toBe('Assignment');
 
-    http.verify();
   });
+
 });

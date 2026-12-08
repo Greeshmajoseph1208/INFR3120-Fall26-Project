@@ -4,9 +4,12 @@ import {
   provideHttpClientTesting,
   HttpTestingController
 } from '@angular/common/http/testing';
+
 import { ActivityService } from './activity';
+import { API_URL } from '../api.config';
 
 describe('ActivityService', () => {
+
   let service: ActivityService;
   let http: HttpTestingController;
 
@@ -26,21 +29,25 @@ describe('ActivityService', () => {
     http.verify();
   });
 
-  it('should create the service', () => {
+  it('should be created', () => {
     expect(service).toBeTruthy();
   });
 
   it('should retrieve activities', () => {
+
     service.getActivities().subscribe(data => {
       expect(data).toEqual([]);
     });
 
-    const request = http.expectOne(
-      'http://localhost:4000/api/activities'
-    );
+    const req = http.expectOne(`${API_URL}/activities`);
 
-    expect(request.request.method).toBe('GET');
+    expect(req.request.method).toBe('GET');
 
-    request.flush([]);
+    req.flush({
+      success: true,
+      data: []
+    });
+
   });
+
 });
