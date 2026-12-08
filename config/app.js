@@ -70,6 +70,9 @@ app.use(express.static(path.join(__dirname, '../public')));
 app.use(express.static(path.join(__dirname, '../node_modules')));
 
 app.use('/', indexRouter);
+let cors = require('cors');
+let apiRouter = require('../routes/api');
+app.use('/api', apiRouter);
 app.use('/activities', activityRouter);
 
 // Catch 404 and forward to error handler
