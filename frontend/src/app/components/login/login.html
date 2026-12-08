@@ -1,0 +1,67 @@
+<div class="auth-container">
+
+  <h1>Login</h1>
+
+  <p>Login to manage your academic activities.</p>
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit()">
+
+    <div class="mb-3">
+      <label for="username" class="form-label">
+        Username
+      </label>
+
+      <input
+        type="text"
+        id="username"
+        name="username"
+        class="form-control"
+        [(ngModel)]="username"
+        autocomplete="username"
+        required
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">
+        Password
+      </label>
+
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+        [(ngModel)]="password"
+        autocomplete="current-password"
+        required
+      >
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="loginForm.invalid"
+    >
+      <i class="fas fa-sign-in-alt"></i>
+      Login
+    </button>
+
+    <a routerLink="/home" class="btn btn-secondary ms-2">
+      Cancel
+    </a>
+
+  </form>
+
+  <p class="mt-3">
+    Don't have an account?
+    <a routerLink="/register">Register here</a>
+  </p>
+
+</div>
