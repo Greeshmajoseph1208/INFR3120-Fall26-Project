@@ -1,0 +1,12 @@
+body {
+  background-color: #8ebc7b;
+  margin: 0;
+}
+
+.btn {
+  margin-right: 5px;
+}
+
+textarea {
+  max-width: 100%;
+}
