@@ -72,6 +72,11 @@ app.use(express.static(path.join(__dirname, '../node_modules')));
 app.use('/', indexRouter);
 let cors = require('cors');
 let apiRouter = require('../routes/api');
+app.use('/api', cors({
+    origin: [process.env.FRONTEND_URL, 'http://localhost:4200'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use('/api', apiRouter);
 app.use('/activities', activityRouter);
 
