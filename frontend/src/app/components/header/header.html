@@ -1,0 +1,61 @@
+<!-- Logo -->
+<img src="/Asset/images/transparent-logo.png"
+     alt="Student Activity Tracker Logo"
+     width="120"
+     height="120">
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" routerLink="/">
+      Student Activity Tracker
+    </a>
+
+    <button class="navbar-toggler"
+            type="button"
+            (click)="menuOpen = !menuOpen"
+            [attr.aria-expanded]="menuOpen"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse"
+         [class.show]="menuOpen">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home"
+             routerLinkActive="active">
+            <i class="fa-solid fa-house"></i> Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/activities"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact: true}">
+            <i class="fa-solid fa-list"></i> Activities
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/activities/add"
+             routerLinkActive="active">
+            <i class="fa-solid fa-square-plus"></i>
+            Add Activity
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

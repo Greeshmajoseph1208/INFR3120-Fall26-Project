@@ -1,0 +1,86 @@
+<h1>Add Activity</h1>
+
+@if (error()) {
+  <p class="alert alert-danger">{{ error() }}</p>
+}
+
+<form #activityForm="ngForm" (ngSubmit)="saveActivity()">
+
+  <div class="mb-3">
+    <label for="name">Activity Name:</label>
+
+    <input type="text"
+           id="name"
+           name="name"
+           class="form-control"
+           placeholder="Enter activity name"
+           [(ngModel)]="activity.name"
+           required>
+  </div>
+
+  <div class="mb-3">
+    <label for="course">Course:</label>
+
+    <input type="text"
+           id="course"
+           name="course"
+           class="form-control"
+           placeholder="Enter course name"
+           [(ngModel)]="activity.course"
+           required>
+  </div>
+
+  <div class="mb-3">
+    <label for="dueDate">Due Date:</label>
+
+    <input type="date"
+           id="dueDate"
+           name="dueDate"
+           class="form-control"
+           [(ngModel)]="activity.dueDate"
+           required>
+  </div>
+
+  <div class="mb-3">
+    <label for="comment">Comment:</label>
+
+    <textarea id="comment"
+              name="comment"
+              class="form-control"
+              rows="6"
+              [(ngModel)]="activity.comment">
+    </textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="status">Activity Status:</label>
+
+    <select id="status"
+            name="status"
+            class="form-select"
+            [(ngModel)]="activity.status">
+
+      <option value="Pending">Pending</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+
+    </select>
+  </div>
+
+  <button type="submit"
+          class="btn btn-primary"
+          [disabled]="activityForm.invalid">
+    Add Activity
+  </button>
+
+  <button type="button"
+          class="btn btn-secondary"
+          (click)="resetForm()">
+    Reset Form
+  </button>
+
+  <a class="btn btn-dark" routerLink="/activities">
+    Cancel
+  </a>
+
+</form>

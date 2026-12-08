@@ -1,0 +1,82 @@
+<h1>Edit Activity</h1>
+
+@if (error()) {
+  <p class="alert alert-danger">{{ error() }}</p>
+}
+
+@if (loaded()) {
+
+  <form #editForm="ngForm" (ngSubmit)="updateActivity()">
+
+    <div class="mb-3">
+      <label for="name">Activity Name:</label>
+
+      <input type="text"
+             id="name"
+             name="name"
+             class="form-control"
+             [(ngModel)]="activity.name"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <label for="course">Course:</label>
+
+      <input type="text"
+             id="course"
+             name="course"
+             class="form-control"
+             [(ngModel)]="activity.course"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <label for="dueDate">Due Date:</label>
+
+      <input type="date"
+             id="dueDate"
+             name="dueDate"
+             class="form-control"
+             [(ngModel)]="activity.dueDate"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <label for="comment">Comment:</label>
+
+      <textarea id="comment"
+                name="comment"
+                class="form-control"
+                rows="6"
+                [(ngModel)]="activity.comment">
+      </textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="status">Activity Status:</label>
+
+      <select id="status"
+              name="status"
+              class="form-select"
+              [(ngModel)]="activity.status">
+
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+
+      </select>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary"
+            [disabled]="editForm.invalid">
+      Save Changes
+    </button>
+
+    <a class="btn btn-secondary" routerLink="/activities">
+      Cancel
+    </a>
+
+  </form>
+
+}

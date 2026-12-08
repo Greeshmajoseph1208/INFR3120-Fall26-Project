@@ -1,0 +1,64 @@
+<h1>Activities</h1>
+
+@if (error()) {
+  <p class="alert alert-danger">{{ error() }}</p>
+}
+
+<div class="table-responsive">
+
+  <table class="table table-bordered table-striped table-hover">
+
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Due Date</th>
+        <th>Comment</th>
+        <th>Status</th>
+
+        @if (isLoggedIn) {
+          <th>Actions</th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (activity of activities(); track activity._id) {
+        <tr>
+          <td>{{ activity.name }}</td>
+          <td>{{ activity.course }}</td>
+          <td>
+            {{ activity.dueDate ? activity.dueDate.slice(0, 10) : '' }}
+          </td>
+          <td>{{ activity.comment }}</td>
+          <td>{{ activity.status }}</td>
+
+          @if (isLoggedIn && activity._id) {
+            <td>
+
+              <a class="btn btn-sm btn-primary"
+                 [routerLink]="['/activities/edit', activity._id]">
+                Edit
+              </a>
+
+              <button class="btn btn-sm btn-success"
+                      (click)="completeActivity(activity._id)">
+                Mark Completed
+              </button>
+
+              <button class="btn btn-sm btn-danger"
+                      (click)="deleteActivity(activity._id)">
+                Delete
+              </button>
+
+            </td>
+          }
+
+        </tr>
+      }
+
+    </tbody>
+  </table>
+
+</div>
