@@ -1,55 +1,46 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Activity } from '../models/activity';
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import {
+  provideHttpClientTesting,
+  HttpTestingController
+} from '@angular/common/http/testing';
+import { ActivityService } from './activity';
 
-@Injectable({
-  providedIn: 'root'
-})
-export class ActivityService {
+describe('ActivityService', () => {
+  let service: ActivityService;
+  let http: HttpTestingController;
 
-  private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:4000/api/activities';
-  private options = { withCredentials: true };
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
+    });
 
-  // Retrieve all activities
-  getActivities() {
-    return this.http.get<Activity[]>(this.apiUrl, this.options);
-  }
+    service = TestBed.inject(ActivityService);
+    http = TestBed.inject(HttpTestingController);
+  });
 
-  // Retrieve a selected activity
-  getActivity(id: string) {
-    return this.http.get<Activity>(
-      `${this.apiUrl}/${id}`, this.options
+  afterEach(() => {
+    http.verify();
+  });
+
+  it('should create the service', () => {
+    expect(service).toBeTruthy();
+  });
+
+  it('should retrieve activities', () => {
+    service.getActivities().subscribe(data => {
+      expect(data).toEqual([]);
+    });
+
+    const request = http.expectOne(
+      'http://localhost:4000/api/activities'
     );
-  }
 
-  // Create an activity
-  addActivity(activity: Activity) {
-    return this.http.post<Activity>(
-      this.apiUrl, activity, this.options
-    );
-  }
+    expect(request.request.method).toBe('GET');
 
-  // Update an activity
-  updateActivity(id: string, activity: Activity) {
-    return this.http.put<Activity>(
-      `${this.apiUrl}/${id}`, activity, this.options
-    );
-  }
-
-  // Mark an activity as completed
-  completeActivity(id: string) {
-    return this.http.patch(
-      `${this.apiUrl}/${id}/complete`,
-      { status: 'Completed' },
-      this.options
-    );
-  }
-
-  // Delete an activity
-  deleteActivity(id: string) {
-    return this.http.delete(
-      `${this.apiUrl}/${id}`, this.options
-    );
-  }
-}
+    request.flush([]);
+  });
+});
