@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { map, switchMap } from 'rxjs';
+import { map } from 'rxjs';
 import { Activity } from '../models/activity';
 import { AuthService } from './auth';
 import { API_URL } from '../api.config';
@@ -20,7 +20,7 @@ export class ActivityService {
   private authService = inject(AuthService);
   private apiUrl = `${API_URL}/activities`;
 
-  // Include JWT token in API requests
+  // Include JWT authentication token
   private getHeaders(): HttpHeaders {
     const token = this.authService.getToken();
 
@@ -33,22 +33,16 @@ export class ActivityService {
 
   // Retrieve all activities
   getActivities() {
-    return this.http.get<ApiResponse<Activity[]>>(
-      this.apiUrl,
-      { headers: this.getHeaders() }
-    ).pipe(
-      map(response => response.data)
-    );
+    return this.http
+      .get<ApiResponse<Activity[]>>(this.apiUrl)
+      .pipe(map(res => res.data));
   }
 
   // Retrieve one activity
   getActivity(id: string) {
-    return this.http.get<ApiResponse<Activity>>(
-      `${this.apiUrl}/${id}`,
-      { headers: this.getHeaders() }
-    ).pipe(
-      map(response => response.data)
-    );
+    return this.http
+      .get<ApiResponse<Activity>>(`${this.apiUrl}/${id}`)
+      .pipe(map(res => res.data));
   }
 
   // Add activity
@@ -57,9 +51,7 @@ export class ActivityService {
       this.apiUrl,
       activity,
       { headers: this.getHeaders() }
-    ).pipe(
-      map(response => response.data)
-    );
+    ).pipe(map(res => res.data));
   }
 
   // Update activity
@@ -68,26 +60,24 @@ export class ActivityService {
       `${this.apiUrl}/${id}`,
       activity,
       { headers: this.getHeaders() }
-    ).pipe(
-      map(response => response.data)
-    );
+    ).pipe(map(res => res.data));
   }
 
   // Mark activity as completed
   completeActivity(id: string) {
-    return this.getActivity(id).pipe(
-      switchMap(activity =>
-        this.updateActivity(id, {
-          ...activity,
-          status: 'Completed'
-        })
-      )
-    );
+    return this.http.patch<ApiResponse<Activity>>(
+      `${this.apiUrl}/${id}/complete`,
+      {},
+      { headers: this.getHeaders() }
+    ).pipe(map(res => res.data));
   }
 
   // Delete activity
   deleteActivity(id: string) {
-    return this.http.delete(
+    return this.http.delete<{
+      success: boolean;
+      message: string;
+    }>(
       `${this.apiUrl}/${id}`,
       { headers: this.getHeaders() }
     );
